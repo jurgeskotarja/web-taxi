@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- =========================================================
+  INDEX — StrEet TAXI
+  - Default language: SQ (Shqip)
+  - Dynamic language switch (SQ/EN) pa refresh
+  - ÇDO tekst ka data-i18n="..." për përkthim të menjëhershëm
+========================================================= -->
+<html lang="sq">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- =================== SEO TITLE & DESCRIPTION (i18n) =================== -->
+  <title data-i18n="meta.title">StrEet TAXI — Taksitë elektrike • Tiranë</title>
+  <meta name="description" data-i18n="meta.desc"
+        content="StrEet TAXI: taksi elektrike 24/7 në Tiranë. Çmime transparente, transfertë aeroporti, rezervime me telefon ose WhatsApp." />
+
+  <!-- =================== ASSETE & PWA =================== -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+
+<!-- =========================================================
+  HEADER + BRAND + NAV
+========================================================= -->
+<header class="container header">
+
+  <!-- --------- BRAND (logo + emër) --------- -->
+  <div class="brand">
+    <div class="logo-wrap">
+      <!-- rregullim i tag-ut img që ishte i prishur -->
+      <img src="logo.png.jpeg" alt="StrEet TAXI logo" class="logo-img" />
+    </div>
+    <div>
+      <h1 class="brand-title" data-i18n="brand.title">StrEet TAXI</h1>
+      <p class="brand-sub" data-i18n="brand.sub">Taksi elektrike • 24/7 • Qytet &amp; Aeroport</p>
+    </div>
+  </div>
+
+  <!-- --------- NAV (one-page) --------- -->
+  <nav class="nav header-right">
+    <a href="#book"     data-i18n="nav.book">Rezervo</a>
+    <a href="#pricing"  data-i18n="nav.prices">Çmimet</a>
+    <a href="#features" data-i18n="nav.about">Rreth Nesh</a>
+    <a href="#gallery"  data-i18n="nav.gallery">Galeria</a>
+    <a href="#contact"  data-i18n="nav.contact">Kontakt</a>
+  </nav>
+</header>
+
+<!-- --------- WIDGET I GJUHËS (floating, i përbashkët për të gjitha faqet) --------- -->
+<div id="lang-widget" aria-label="Ndrysho gjuhën">
+  <button class="lang-btn active" data-lang="sq" title="Shqip">
+    <img class="flag" src="flag_alb.png" alt="Albania flag">
+    <span class="label">Shqip</span>
+  </button>
+
+  <span class="lang-sep" aria-hidden="true"></span>
+
+  <button class="lang-btn" data-lang="en" title="English">
+    <img class="flag" src="flag_us.png" alt="UK flag">
+    <span class="label">English</span>
+  </button>
+</div>
+
+
+<!-- =========================================================
+  HERO
+========================================================= -->
+<section class="hero container card">
+  <div class="hero-left">
+    <h2 class="hero-title" data-i18n="hero.title">
+      Transferta në Rinas ✈️ (TIA) &amp; në gjithë Shqipërinë, Kosovë, Maqedoni e Mal të Zi.
+    </h2>
+    <h2 class="eyebrow" data-i18n="hero.kicker">Go electric</h2>
+    <p class="hero-text" data-i18n="hero.text">
+      Konfirmo me WhatsApp ose telefon. Pranojmë cash &amp; kartë.
+    </p>
+
+    <!-- --------- CTA butonat --------- -->
+    <div class="cta-row">
+      <a class="btn primary" href="#features" data-i18n="hero.cta.features">Rrethnesh</a>
+      <a class="btn outline" href="tel:+355684870700" data-i18n="hero.cta.call">Telefono +355 68 48 70 700</a>
+      <a class="btn outline" id="whatsapp-link" target="_blank" rel="noopener" data-i18n="hero.cta.wa">Na shkruaj në WhatsApp</a>
+    </div>
+
+    <!-- --------- Badges (pikat kryesore) --------- -->
+    <div class="badges">
+      <span data-i18n="badge.airport">✈️ Pritje/Dërgim Aeroport</span>
+      <span data-i18n="badge.service">🕐 Shërbim 24/7</span>
+      <span data-i18n="badge.electric">⚡ Taksi Elektrike</span>
+      <span data-i18n="badge.child">👶 Sedilje për fëmijë</span>
+      <span data-i18n="badge.wifi">📶 Wi-Fi</span>
+      <span data-i18n="badge.pay">💳 Kartë &amp; Cash</span>
+      <span data-i18n="badge.suv">🚙 SUV komod</span>
+    </div>
+
+    <!-- --------- QR Codes --------- -->
+    <div class="qr-split">
+      <div class="qr">
+        <img src="qr_phone.png" alt="QR Phone" width="160" />
+        <p class="muted" data-i18n="qr.call">Skano për të na telefonuar</p>
+      </div>
+      <div class="qr">
+        <img src="qr_whatsapp.png" alt="QR WhatsApp" width="160" />
+        <p class="muted" data-i18n="qr.wa">Skano për të hapur WhatsApp</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- --------- HERO MEDIA (video e makinës) --------- -->
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <video autoplay loop muted playsinline class="logo-video" poster="taxi upfront.jpeg">
+        <source src="video01.mp4" type="video/mp4" />
+        <!-- fallback -->
+        <img src="taxi upfront.jpeg" alt="StrEet TAXI" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+  INSTANT QUOTE (FORM)
+========================================================= -->
+<section id="book" class="container card">
+  <h3 data-i18n="quote.title">Përllogaritje paraprake e menjëhershme:</h3>
+  <p class="muted" data-i18n="quote.desc">
+    Përdor Google Maps për distancën (km) dhe kohëzgjatjen (min), pastaj merr një vlerësim.
+  </p>
+
+  <!-- --------- Forma --------- -->
+  <form id="quote-form">
+    <div class="grid">
+      <label data-i18n="quote.pickup.label">
+        Adresa e nisjes
+        <input type="text" id="pickup" placeholder="p.sh., Sheshi Skënderbej, Tiranë" required/>
+      </label>
+
+      <label data-i18n="quote.dropoff.label">
+        Adresa e mbërritjes
+        <input type="text" id="dropoff" placeholder="p.sh., Aeroporti TIA" required/>
+      </label>
+
+      <label data-i18n="quote.when.label">
+        Data &amp; ora
+        <input type="datetime-local" id="when" required/>
+      </label>
+
+      <label data-i18n="quote.pax.label">
+        Pasagjerë
+        <input type="number" id="passengers" min="1" value="1" max="10" required/>
+      </label>
+
+      <label data-i18n="quote.distance.label">
+        Distanca (km)
+        <input type="number" id="distance" min="1" step="0.1" required/>
+      </label>
+
+      <label data-i18n="quote.duration.label">
+        Kohëzgjatja (min)
+        <input type="number" id="duration" min="1" step="1" required/>
+      </label>
+
+      <label data-i18n="quote.extras.label">
+        Ekstra
+        <select id="extras">
+          <option value="none" selected data-i18n="quote.extras.none">Asgjë</option>
+          <option value="child" data-i18n="quote.extras.child">Sedilje fëmije</option>
+          <option value="xl" data-i18n="quote.extras.xl">Makinë XL</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="btn primary" type="submit" data-i18n="quote.calc">Llogarit çmimin</button>
+  </form>
+
+  <!-- --------- Rezultati --------- -->
+  <div id="quote-result" class="quote-result hidden">
+    <h4 data-i18n="quote.yourprice">Çmimi yt</h4>
+    <p id="price-text"></p>
+    <div class="cta-row">
+      <a id="book-link" class="btn primary" target="_blank" rel="noopener" data-i18n="quote.book">Rezervo me formular</a>
+      <button id="reset" class="btn outline" data-i18n="quote.reset">Fillo nga e para</button>
+    </div>
+    <small class="muted" data-i18n="quote.note">
+      Çmimi mund të ndryshojë nëse ndryshon rruga/koha. Zbatohen shtesa nate/XL/sedilje fëmije.
+    </small>
+  </div>
+</section>
+
+<!-- =========================================================
+  FEATURES / ABOUT
+========================================================= -->
+<section id="features" class="container">
+  <h3 data-i18n="about.title">Rreth nesh</h3>
+  <div class="features">
+    <div class="feat"><div class="ico">⚡</div><h4 data-i18n="about.zero">Zero ndotje. #electriccar</h4><p data-i18n="about.zero_txt">Udhëtime të pastra e të qeta.</p></div>
+    <div class="feat"><div class="ico">🔌</div><h4 data-i18n="about.charge">Planifikim karikimi</h4><p data-i18n="about.charge_txt">Pa vonesa kudo dhe kurdo gati aty për ju.</p></div>
+    <div class="feat"><div class="ico">🌧️</div><h4 data-i18n="about.comfort">Komoditet kabine</h4><p data-i18n="about.comfort_txt">A/C dhe ngrohje të parapërgatitura.</p></div>
+    <div class="feat"><div class="ico">📶</div><h4 data-i18n="about.wifi">Wi-Fi</h4><p data-i18n="about.wifi_txt">Qëndro online gjatë udhëtimit tënd.</p></div>
+    <div class="feat"><div class="ico">💳</div><h4 data-i18n="about.pay">Kartë &amp; Cash</h4><p data-i18n="about.pay_txt">Apple/Google Pay &amp; pagesë me link.</p></div>
+    <div class="feat"><div class="ico">🍼</div><h4 data-i18n="about.child">Ulëse për fëmije</h4><p data-i18n="about.child_txt">Pa pagesë. Mjafton të na njoftoni përpara.</p></div>
+  </div>
+</section>
+
+<!-- =========================================================
+  PRICING
+========================================================= -->
+<section id="pricing" class="container card">
+  <h3 data-i18n="pricing.title">Çmime transparente</h3>
+  <ul class="bullets">
+    <li><strong data-i18n="pricing.base">Tarifa bazë:</strong> €<span id="conf-base">4.00</span></li>
+    <li><strong data-i18n="pricing.perkm">Për km:</strong> €<span id="conf-perkm">1.50</span></li>
+    <li><strong data-i18n="pricing.permin">Për minutë:</strong> €<span id="conf-permin">0.50</span></li>
+    <li><strong data-i18n="pricing.night">Natën (22:00–06:00):</strong> ×<span id="conf-nightmult">1.20</span></li>
+    <li><strong data-i18n="pricing.extra">Sedilje fëmije:</strong> Pa pagesë. Njofto përpara!
+        <!--<strong data-i18n="pricing.xl">XL:</strong> +€<span id="conf-xl">6.00</span></li> -->
+  </ul>
+</section>
+
+<!-- =========================================================
+  GALLERY
+========================================================= -->
+<section id="gallery" class="container card">
+  <h3 data-i18n="gallery.title">Galeria</h3>
+  <p class="muted" data-i18n="gallery.desc">Foto reale të makinës sonë elektrike. Komoditet &amp; luks bashkë.</p>
+  <div id="gallery-grid" class="gallery-grid">
+    <img src="taxi upfront.jpeg"  alt="Pamje frontale"/>
+    <img src="taxi inside.jpeg"   alt="Pamje e brendshme"/>
+    <img src="taxi back.jpeg"     alt="Pamje e pasme"/>
+    <img src="taxi backseat.jpeg" alt="Sediljet e pasme"/>
+    <img src="taxi sidedoor.jpeg" alt="Pamje anësore"/>
+  </div>
+</section>
+
+<!-- =========================================================
+  CONTACT + FOOTER
+========================================================= -->
+<section id="contact" class="container">
+  <h3 data-i18n="contact.title">Kontakt</h3>
+  <p>
+    <strong data-i18n="contact.phone">Telefon:</strong>
+    <a href="tel:+355684870700">+355 68 48 70 700</a>
+    &nbsp;|&nbsp;
+    <strong>WhatsApp:</strong>
+    <a id="wa-inline" href="#" target="_blank" rel="noopener" data-i18n="contact.chat">Kliko dhe bisedo tani.</a>
+  </p>
+  <p data-i18n="contact.area"><strong>Zona e shërbimit:</strong> Transferta në Rinas ✈️ (TIA) &amp; në gjithë Shqipërinë, Kosovë, Maqedoni e Mal të Zi.</p>
+  <div class="cta-row">
+    <a class="btn outline" href="privacy.html" data-i18n="contact.privacy">Privatësia</a>
+    <a class="btn outline" href="terms.html"   data-i18n="contact.terms">Kushtet</a>
+    <a class="btn outline" href="imprint.html" data-i18n="contact.imprint">Imprint</a>
+  </div>
+</section>
+
+<footer class="container footer">
+  <p>
+    © <span id="year"></span> StrEet TAXI —
+    <span data-i18n="footer.line">Taksi elektrike • Të gjitha të drejtat e rezervuara.</span>
+  </p>
+</footer>
+
+<!-- =================== SCRIPT =================== -->
+<script src="script.js"></script>
+</body>
+</html>
+
